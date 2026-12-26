@@ -1,0 +1,282 @@
+/* The colours of an airport X-ray: orange for what deserves a look, blue for what does not. */
+:root {
+  --glass: #edf3f6;
+  --belt: #ffffff;
+  --ink: #0d2b3e;
+  --faded: #4c6675;
+  --line: #bccdd6;
+  --clear: #186cac;
+  --phishing: #b84a06;
+  --phishing-fill: #e26812;
+
+  color: var(--ink);
+  background: var(--glass);
+  font-family: "Overpass Variable", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+header,
+main,
+footer {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 1.25rem;
+}
+
+.name {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+a {
+  color: var(--clear);
+}
+
+h1 {
+  max-width: 17ch;
+  margin: 3.5rem 0 2rem;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+p {
+  max-width: 62ch;
+  margin: 0 0 1rem;
+}
+
+code {
+  font-family: "Overpass Mono Variable", monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+button,
+input,
+select {
+  min-height: 3rem;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  padding: 0.2rem 1.25rem 0;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--clear);
+  border-color: var(--clear);
+}
+
+button:disabled {
+  background: var(--faded);
+  border-color: var(--faded);
+  cursor: default;
+}
+
+button.quiet {
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--clear);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+button.quiet:hover {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--phishing-fill);
+  outline-offset: 2px;
+}
+
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.entry label {
+  flex-basis: 100%;
+  font-weight: 700;
+}
+
+.entry input {
+  flex: 1 1 20rem;
+  min-width: 0;
+  padding: 0.2rem 0.9rem 0;
+  background: var(--belt);
+  font-family: "Overpass Mono Variable", monospace;
+}
+
+.entry select {
+  padding: 0.2rem 0.75rem 0;
+  background: var(--belt);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+  max-width: none;
+  margin-top: 0.75rem;
+}
+
+article {
+  margin-top: 2.5rem;
+}
+
+/* The scan runs the full width of the window, like a bag on the belt. */
+.scan {
+  width: 100vw;
+  margin: 0 0 2rem calc(50% - 50vw);
+  background: var(--belt);
+  border-block: 1px solid var(--line);
+}
+
+.scan div {
+  overflow: hidden;
+}
+
+.scan canvas {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+}
+
+.scan figcaption {
+  max-width: 68rem;
+  min-height: 2.75rem;
+  margin: 0 auto;
+  padding: 0.7rem 1.5rem 0.5rem;
+  color: var(--faded);
+  font-size: 0.95rem;
+}
+
+.scan code {
+  color: var(--ink);
+}
+
+b.phishing {
+  color: var(--phishing);
+}
+
+b.clear {
+  color: var(--clear);
+}
+
+.suspicious h2 {
+  color: var(--phishing);
+}
+
+.subject {
+  color: var(--faded);
+}
+
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 2rem 4rem;
+  margin-top: 2rem;
+}
+
+.pairs ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pairs li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 0.35rem 0;
+}
+
+.times {
+  color: var(--faded);
+  font-size: 0.95rem;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  height: 5px;
+  background: var(--clear);
+}
+
+.phishing .bar {
+  background: var(--phishing-fill);
+}
+
+.wallet {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.holding button {
+  margin-left: 0.5rem;
+}
+
+.outcome {
+  margin-top: 1.25rem;
+  font-weight: 700;
+}
+
+.outcome.blocked,
+.outcome.failed {
+  color: var(--phishing);
+}
+
+.outcome.allowed {
+  color: var(--clear);
+}
+
+footer {
+  margin-top: 4rem;
+  padding-bottom: 3rem;
+  color: var(--faded);
+  font-size: 0.95rem;
+}

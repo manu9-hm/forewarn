@@ -1,0 +1,12 @@
+node_modules/
+dist/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.cache/
+.env
+contracts/artifacts/
+contracts/cache/
+contracts/types/
+contracts/coverage/

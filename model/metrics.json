@@ -1,0 +1,110 @@
+{
+  "data": {
+    "published": 7000,
+    "too_short": 1423,
+    "distinct": 2795,
+    "train": 1815,
+    "valid": 535,
+    "test": 445
+  },
+  "valid": {
+    "contracts": 535,
+    "phishing": 230,
+    "auc": 0.9428153955808981,
+    "caught": 0.7260869565217392,
+    "false_alarms": 0.04918032786885246,
+    "precision": 0.9175824175824175,
+    "accuracy": 0.8542056074766355
+  },
+  "test": {
+    "contracts": 445,
+    "phishing": 169,
+    "auc": 0.9102028127947861,
+    "caught": 0.5443786982248521,
+    "false_alarms": 0.025362318840579712,
+    "precision": 0.9292929292929293,
+    "accuracy": 0.8112359550561797
+  },
+  "test_auc_95": [
+    0.8815311249614903,
+    0.9366901363147561
+  ],
+  "test_auc_by_seed": [
+    0.9103957636566332,
+    0.9137616842466341,
+    0.9051968098790841,
+    0.9066760998199126,
+    0.9163236429122718
+  ],
+  "rounding": {
+    "float_auc": 0.9103957636566332,
+    "same_verdict": 0.9955056179775281
+  },
+  "random_forest": {
+    "contracts": 445,
+    "phishing": 169,
+    "auc": 0.9253280164651403,
+    "caught": 0.5266272189349113,
+    "false_alarms": 0.010869565217391304,
+    "precision": 0.967391304347826,
+    "accuracy": 0.8134831460674158
+  },
+  "clone_effect": {
+    "random_split_accuracy": 0.9370529327610873,
+    "random_split_already_seen": 0.6552217453505007,
+    "unseen_later_accuracy": 0.8359550561797753
+  },
+  "by_similarity": [
+    {
+      "from": 0.95,
+      "to": 1.0,
+      "contracts": 229,
+      "phishing": 116,
+      "auc": 0.9351159597192555,
+      "caught": 0.6637931034482759,
+      "false_alarms": 0.05309734513274336,
+      "precision": 0.927710843373494,
+      "accuracy": 0.8034934497816594
+    },
+    {
+      "from": 0.85,
+      "to": 0.95,
+      "contracts": 187,
+      "phishing": 46,
+      "auc": 0.9246068455134135,
+      "caught": 0.32608695652173914,
+      "false_alarms": 0.0070921985815602835,
+      "precision": 0.9375,
+      "accuracy": 0.8288770053475936
+    },
+    {
+      "from": 0.0,
+      "to": 0.85,
+      "contracts": 29,
+      "phishing": 7,
+      "auc": 0.8181818181818181,
+      "caught": 0.0,
+      "false_alarms": 0.0,
+      "precision": null,
+      "accuracy": 0.7586206896551724
+    }
+  ],
+  "padding_attack": [
+    {
+      "padding": 0.0,
+      "caught": 0.5443786982248521
+    },
+    {
+      "padding": 0.5,
+      "caught": 0.4911242603550296
+    },
+    {
+      "padding": 1.0,
+      "caught": 0.3668639053254438
+    },
+    {
+      "padding": 2.0,
+      "caught": 0.31952662721893493
+    }
+  ]
+}
